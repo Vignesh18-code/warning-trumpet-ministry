@@ -29,7 +29,7 @@ export const site = {
   name: { en: "Warning Trumpet Ministry", ta: "வார்னிங் ட்ரம்பெட் மினிஸ்ட்ரி" } as L,
   shortName: { en: "Warning Trumpet", ta: "வார்னிங் ட்ரம்பெட்" } as L,
   tagline: { en: "English & Tamil Worship", ta: "ஆங்கிலம் & தமிழ் ஆராதனை" } as L,
-  url: "https://www.yourchurch.example", // ← your live domain (SEO, sitemap, Open Graph)
+  url: "https://vignesh18-code.github.io/warning-trumpet-ministry", // ← your live domain (SEO, sitemap, Open Graph)
   timeZone: "Asia/Kolkata",
   seo: {
     title: "Warning Trumpet Ministry | English & Tamil Worship",

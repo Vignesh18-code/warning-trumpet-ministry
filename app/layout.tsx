@@ -32,7 +32,7 @@ export const metadata: Metadata = {
   description: site.seo.description,
   keywords: site.seo.keywords,
   applicationName: site.name.en,
-  alternates: { canonical: "/" },
+  alternates: { canonical: `${site.url}/` },
   openGraph: {
     type: "website",
     url: site.url,
@@ -41,9 +41,9 @@ export const metadata: Metadata = {
     description: site.seo.description,
     locale: "en_IN",
     alternateLocale: ["ta_IN"],
-    images: [{ url: site.images.og, width: 1200, height: 630, alt: site.name.en }],
+    images: [{ url: `${site.url}${site.images.og}`, width: 1200, height: 630, alt: site.name.en }],
   },
-  twitter: { card: "summary_large_image", title: site.seo.title, description: site.seo.description, images: [site.images.og] },
+  twitter: { card: "summary_large_image", title: site.seo.title, description: site.seo.description, images: [`${site.url}${site.images.og}`] },
   robots: { index: true, follow: true },
 };
 

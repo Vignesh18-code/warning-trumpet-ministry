@@ -11,6 +11,7 @@ import "yet-another-react-lightbox/styles.css";
 import "yet-another-react-lightbox/plugins/captions.css";
 import "yet-another-react-lightbox/plugins/counter.css";
 import { Plus } from "lucide-react";
+import { asset } from "@/lib/asset";
 import { site, type GalleryTag } from "@/content/site";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { T } from "@/components/ui/T";
@@ -27,7 +28,7 @@ export default function Gallery() {
   const lenis = useLenis();
 
   const items = useMemo(() => (filter === "all" ? gallery.images : gallery.images.filter((g) => g.tag === filter)), [filter, gallery.images]);
-  const slides = items.map((g) => ({ src: g.src, width: g.width, height: g.height, alt: g.alt, description: g.alt }));
+  const slides = items.map((g) => ({ src: asset(g.src), width: g.width, height: g.height, alt: g.alt, description: g.alt }));
 
   const chips: { id: Filter; label: typeof site.ui.all }[] = [{ id: "all", label: site.ui.all }, ...gallery.filters];
 

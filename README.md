@@ -78,7 +78,13 @@ Regenerate placeholder images (only creates missing files):
 npm run images
 ```
 
-## Deploy (when you are ready; nothing has been deployed)
+## Live site (GitHub Pages)
+
+https://vignesh18-code.github.io/warning-trumpet-ministry/
+
+Every push to `main` rebuilds and publishes the site automatically (`.github/workflows/deploy-pages.yml`). The workflow runs a static export (`GITHUB_PAGES=true npm run build` → `out/`) under the repository path; local development and Vercel are unaffected. In the repository's **Settings → Pages**, the source must stay **GitHub Actions** (not "Deploy from a branch", which would show this README instead of the site).
+
+## Deploy elsewhere (Vercel)
 
 Vercel: push the project to a Git repository, import it at vercel.com, keep the defaults (framework: Next.js) and deploy. Or with the CLI:
 
@@ -86,7 +92,7 @@ Vercel: push the project to a Git repository, import it at vercel.com, keep the 
 npx vercel --prod
 ```
 
-Before deploying, set `url` in `content/site.ts` to your real domain (it is used by the sitemap, robots, Open Graph and JSON-LD).
+If you move to your own domain, update `url` in `content/site.ts` (it is used by the sitemap, robots, Open Graph and JSON-LD).
 
 ## Images to supply
 
