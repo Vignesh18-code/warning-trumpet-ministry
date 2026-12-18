@@ -1,0 +1,235 @@
+@import "tailwindcss";
+@import "lenis/dist/lenis.css";
+
+/* Class-based dark mode (next-themes adds .dark to <html>) */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ── Brand tokens ───────────────────────────────────────────── */
+@theme {
+  --color-brand: #d82318;
+  --color-brand-dark: #ba1b15;
+  --color-brand-tint: #fdecea;
+  --color-ink: #0f0f10;
+  --color-paper: #faf8f6;
+  --color-whatsapp: #25d366;
+  --color-ig-1: #833ab4;
+  --color-ig-2: #e1306c;
+  --color-ig-3: #f77737;
+
+  --font-display: var(--font-fraunces), var(--font-tamil), ui-serif, Georgia, serif;
+  --font-sans: var(--font-poppins), var(--font-tamil), ui-sans-serif, system-ui, sans-serif;
+
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --shadow-soft: 0 8px 30px rgba(0, 0, 0, 0.06);
+  --shadow-lift: 0 18px 50px rgba(0, 0, 0, 0.1);
+  --shadow-brand: 0 14px 40px -12px rgba(216, 35, 24, 0.55);
+
+  --animate-marquee: marquee var(--marquee-duration, 40s) linear infinite;
+  --animate-pulse-ring: pulse-ring 2.2s var(--ease-out-expo) infinite;
+  --animate-scroll-cue: scroll-cue 1.8s var(--ease-out-expo) infinite;
+
+  @keyframes marquee {
+    from { transform: translate3d(0, 0, 0); }
+    to { transform: translate3d(-50%, 0, 0); }
+  }
+  @keyframes pulse-ring {
+    0% { transform: scale(1); opacity: 0.55; }
+    100% { transform: scale(1.8); opacity: 0; }
+  }
+  @keyframes scroll-cue {
+    0% { transform: translateY(-6px); opacity: 0; }
+    40% { opacity: 1; }
+    100% { transform: translateY(10px); opacity: 0; }
+  }
+}
+
+/* ── Semantic colours that switch with the theme ────────────── */
+:root {
+  --bg: #faf8f6;
+  --surface: #ffffff;
+  --surface-2: #f3efeb;
+  --fg: #0f0f10;
+  --muted: #5b5b63;
+  --line: rgba(15, 15, 16, 0.08);
+  --glass: rgba(255, 255, 255, 0.7);
+  --glass-border: rgba(255, 255, 255, 0.4);
+  --accent: #d82318;
+  color-scheme: light;
+}
+.dark {
+  --bg: #0f0f10;
+  --surface: #17171a;
+  --surface-2: #1f1f23;
+  --fg: #f5f3f0;
+  --muted: #a8a8b0;
+  --line: rgba(255, 255, 255, 0.08);
+  --glass: rgba(23, 23, 26, 0.72);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --accent: #ff5a4e; /* brand red lifted for small text on ink (AA) */
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-glass: var(--glass);
+  --color-glass-border: var(--glass-border);
+  --color-accent: var(--accent);
+}
+
+/* ── Fluid type ─────────────────────────────────────────────── */
+@utility text-h1 {
+  font-size: clamp(2.75rem, 7vw, 6.5rem);
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+}
+@utility text-h2 {
+  font-size: clamp(2rem, 4.5vw, 3.75rem);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+@utility text-h3 {
+  font-size: clamp(1.375rem, 2.2vw, 1.875rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+@utility container-x {
+  width: 100%;
+  max-width: 80rem;
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 4vw, 2.5rem);
+}
+@utility section-y {
+  padding-block: clamp(5rem, 10vw, 9rem);
+}
+@utility glass {
+  background-color: var(--glass);
+  border: 1px solid var(--glass-border);
+  -webkit-backdrop-filter: blur(24px) saturate(1.4);
+  backdrop-filter: blur(24px) saturate(1.4);
+}
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+    scroll-padding-top: 6rem;
+    overflow-x: clip;
+  }
+  body {
+    background-color: var(--bg);
+    color: var(--fg);
+    font-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+    line-height: 1.6;
+    overflow-x: clip;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: var(--color-brand);
+    color: #fff;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  .dark :focus-visible {
+    outline-color: #ff5a4e;
+  }
+}
+
+/* ── Bilingual content: both languages are rendered, one is shown ── */
+html:not([data-lang="ta"]) [data-l="ta"],
+html[data-lang="ta"] [data-l="en"] {
+  display: none !important;
+}
+/* Tamil script is wider/taller — soften the display sizes */
+html[data-lang="ta"] .text-h1 {
+  font-size: clamp(2.1rem, 5.2vw, 4.75rem);
+  line-height: 1.18;
+  letter-spacing: -0.01em;
+}
+html[data-lang="ta"] .text-h2 {
+  font-size: clamp(1.6rem, 3.4vw, 2.85rem);
+  line-height: 1.25;
+  letter-spacing: 0;
+}
+html[data-lang="ta"] .text-h3 {
+  line-height: 1.35;
+  letter-spacing: 0;
+}
+
+/* ── Texture & details ──────────────────────────────────────── */
+.grain {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+}
+.dark .grain {
+  opacity: 0.05;
+}
+.glow-red {
+  background: radial-gradient(closest-side, rgba(216, 35, 24, 0.22), rgba(216, 35, 24, 0) 70%);
+}
+.map-grid {
+  background-color: var(--surface-2);
+  background-image: linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* Marquee pauses on hover / focus */
+.marquee:hover .marquee-track,
+.marquee:focus-within .marquee-track {
+  animation-play-state: paused;
+}
+
+/* Lightbox brand touches */
+.yarl__root {
+  --yarl__color_backdrop: rgba(15, 15, 16, 0.96);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none !important;
+  }
+  .motion-safe-only {
+    animation: none !important;
+  }
+}
+
+/* Tamil nav labels are longer: keep the desktop link row for 2xl screens only */
+html[data-lang="ta"] .nav-links { display: none; }
+html[data-lang="ta"] .nav-burger { display: inline-flex; }
+@media (min-width: 96rem) {
+  html[data-lang="ta"] .nav-links { display: flex; }
+  html[data-lang="ta"] .nav-burger { display: none; }
+  html[data-lang="ta"] .nav-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+.nav-links a { white-space: nowrap; }
+html[data-lang="ta"] .nav-links a { padding-inline: 0.55rem; font-size: 0.8125rem; }
+
+/* Tamil section headings scale to their own column so long words never split */
+html[data-lang="ta"] .heading-fit { font-size: min(clamp(1.6rem, 3.4vw, 2.85rem), 10.5cqi); }
+
+/* Last resort: long Tamil compound words may wrap on very narrow screens */
+html[data-lang="ta"] :is(h1, h2, h3, h4, p, a, button, dt, dd, li) { overflow-wrap: anywhere; }
+/* Grid children may shrink below their content width (base layer, so min-w-* utilities still win) */
+@layer base {
+  .grid > * { min-width: 0; }
+}
+/* Tamil stat labels are longer words: keep them at the small size inside the narrow stat cards */
+html[data-lang="ta"] .stat-label { font-size: 0.75rem; line-height: 1.35; }
